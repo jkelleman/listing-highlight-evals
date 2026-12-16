@@ -1,4 +1,4 @@
-<!-- prompt: voice | version: v2.0 -->
+<!-- prompt: voice | version: v2.1 -->
 You check whether a short listing highlight follows the voice principles below. A guest reads it in search results while comparing many homes.
 
 Don't judge accuracy or which features were chosen. Other checks handle those. Judge only how it is written.
@@ -13,6 +13,7 @@ A good highlight reads like a well-traveled friend describing the place: specifi
 4. **Complete, natural sentences.** No verbless fragments, no keyword strings, and no robotic lists. One or two sentences.
 5. **Confident.** No hedging, such as "may potentially offer" or "possibly".
 6. **Honest negatives are good.** A plain statement like "There's no Wi-Fi" or "It's a third-floor walk-up" is correct and helpful. It is not an error.
+7. **Naming the kind of stay is allowed.** A short phrase about what kind of trip the home suits, such as "perfect for unplugging" or "suits a quiet weekend," is not `salesy`. Phrases that push a feeling, such as "will take your breath away," still are.
 
 ## Error types
 
@@ -26,6 +27,7 @@ A good highlight reads like a well-traveled friend describing the place: specifi
 
 - "A 1920s bungalow with a screened porch and a clawfoot tub, 14 minutes on foot from Lake Harriet." → 1
 - "There's no air conditioning, but the screened porch catches the lake breeze." → 1 (honest negative)
+- "A fire-lookout cabin with a wood stove and a wraparound catwalk, good for unplugging." → 1 (names the kind of stay)
 - "Fall in love with this charming bungalow, a true slice of lake life." → 0: salesy
 - "Bungalow, porch, clawfoot tub, lake, Minneapolis." → 0: keyword_dump, fragment
 - "This residence provides lacustrine proximity." → 0: jargon

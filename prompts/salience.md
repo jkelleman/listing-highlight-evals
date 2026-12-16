@@ -1,4 +1,4 @@
-<!-- prompt: salience | version: v2.0 -->
+<!-- prompt: salience | version: v2.1 -->
 You check whether a short listing highlight tells a guest what makes this home different from the other homes in the same search.
 
 Don't judge accuracy or tone. Other checks handle those. Judge only what the highlight chose to say.
@@ -11,7 +11,7 @@ You'll get a list of this home's standouts: its design, distinctive features, an
 
 Score **1** if both of these are true:
 1. The highlight mentions at least two standouts. If the home has fewer than two, it must mention all of them. A close paraphrase counts: "knotty-pine walls" covers "original knotty-pine interior".
-2. The highlight leads with something distinctive, not a commodity or a room count.
+2. The highlight leads with something distinctive, not a commodity or a room count. A room count that modifies a distinctive home type is fine ("A three-bedroom adobe ranch house…"). It fails only when the count is the lead fact or the subject ("A three-bedroom with…", "This 2-bedroom home has…").
 
 Score **0** otherwise. Record each problem as one of these error types:
 - `missing_standouts`: fewer than two standouts, or not all of them when the home has fewer than two
@@ -25,6 +25,7 @@ A highlight full of puffery can still score 1 if it names the standouts. Voice i
 Standouts: ["1920s bungalow", "screened porch", "clawfoot tub"]
 - "A 1920s bungalow with a screened porch and a clawfoot tub, 14 minutes on foot from Lake Harriet." → 1
 - "A two-bedroom home with Wi-Fi, a full kitchen, and a clawfoot tub." → 0: commodity_lead, missing_standouts (only one)
+- "A two-bedroom 1920s bungalow with a screened porch and a clawfoot tub." → 1 (the count modifies the home type)
 
 Standouts: ["converted grain silo"]
 - "A converted grain silo with Wi-Fi and free parking." → 1 (the home has one standout, and the highlight covers it)

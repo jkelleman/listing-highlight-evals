@@ -160,3 +160,34 @@ def test_pairwise_inconsistent_order_becomes_tie():
     client = Scripted({"pairwise": '{"reasoning": "", "winner": "A"}'})  # always picks first slot
     r = pairwise(client, L["L24"], C["L24-a"]["text"], C["L24-b"]["text"])
     assert r["consistent"] is False and r["winner"] == "tie"
+
+
+# ---------- Labeling ----------
+
+def _write_labels(path, rows):
+    import csv
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["candidate_id", "faithfulness", "salience", "voice", "notes"])
+        w.writerows(rows)
+
+
+def test_retest_labels_are_not_a_second_rater(tmp_path):
+    from evals.data import load_labels
+    _write_labels(tmp_path / "jen.csv", [["L01-a", 1, 1, 1, ""]])
+    _write_labels(tmp_path / "jen-retest.csv", [["L01-a", 1, 1, 1, ""]])
+    _write_labels(tmp_path / "sam.csv", [["L01-a", 0, 1, 1, ""]])
+    assert set(load_labels(path=tmp_path)) == {"jen", "sam"}
+    assert set(load_labels(path=tmp_path, include_retests=True)) == {"jen", "jen-retest", "sam"}
+    assert set(load_labels(rater="jen-retest", path=tmp_path)) == {"jen-retest"}
+
+
+def test_label_tool_hides_candidate_ids(tmp_path, monkeypatch, capsys):
+    import argparse
+    import evals.__main__ as cli
+    monkeypatch.setattr(cli, "LABELS", tmp_path)
+    monkeypatch.setattr("builtins.input", lambda *_: "q")
+    cli.cmd_label(argparse.Namespace(rater="tester"))
+    out = capsys.readouterr().out
+    assert "[1/60]" in out
+    assert not any(cid in out for cid in C)

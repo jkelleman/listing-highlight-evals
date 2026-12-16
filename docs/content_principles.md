@@ -8,7 +8,7 @@ This page holds the principles, the rules they turn into, and which layer of the
 
 **1. True before interesting.** A guest who books on a false promise has a worse trip than one who never clicked. Every fact must come from the home's data. Words about extent ("sweeping", "every room", "sprawling") and about privacy ("private", "its own") are facts, not flavor.
 
-**2. Distinct before complete.** Nearly every home has Wi-Fi and a kitchen, so saying so wastes the guest's attention. Lead with what only this home has: its design, its standout features, its view.
+**2. Distinct before complete.** Nearly every home has Wi-Fi and a kitchen, so saying so wastes the guest's attention. Lead with what only this home has: its design, its standout features, its view. A room count can describe the home ("a four-bedroom log cabin") as long as it isn't the lead fact.
 
 **3. Distance is a promise.** "Steps from the beach" is the claim guests remember and complain about. Say the time when you can, and use relative phrases only within these limits:
 

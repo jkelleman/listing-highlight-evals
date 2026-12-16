@@ -145,7 +145,8 @@ def cmd_label(args):
         for i, c in enumerate(cands):
             l = listings[c["listing_id"]]
             print("=" * 72)
-            print(f"[{i + 1}/{len(cands)}] {c['candidate_id']}")
+            # No candidate ID: the "-a"/"-b" suffix hints at the intended answer.
+            print(f"[{i + 1}/{len(cands)}]")
             print(json.dumps(judge_view(l), indent=1, ensure_ascii=False))
             print("Standouts:", "; ".join(standouts(l)))
             print(f"\nHIGHLIGHT: {c['text']}\n")
