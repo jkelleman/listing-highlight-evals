@@ -45,8 +45,20 @@ def judge_view(listing):
     return {k: v for k, v in listing.items() if k != "listing_id"}
 
 
-def load_labels(rater=None, path=LABELS):
+RETEST_SUFFIX = "-retest"
+
+
+def is_retest(name):
+    """A rater's own relabel (<rater>-retest.csv), used only for intra-rater agreement."""
+    return name.endswith(RETEST_SUFFIX)
+
+
+def load_labels(rater=None, path=LABELS, include_retests=False):
     """Human labels: one CSV per rater at data/labels/<rater>.csv.
+
+    Retest files (<rater>-retest.csv) are the same person labeling again, so they
+    are skipped unless asked for by name or with include_retests. Counting them as
+    another rater would inflate inter-rater agreement and skew the consensus labels.
 
     Returns {rater: {candidate_id: {dim: 0/1, ...}}}.
     """
@@ -57,6 +69,8 @@ def load_labels(rater=None, path=LABELS):
     for f in sorted(p.glob("*.csv")):
         name = f.stem
         if rater and name != rater:
+            continue
+        if not rater and not include_retests and is_retest(name):
             continue
         rows = {}
         with open(f, encoding="utf-8") as fh:

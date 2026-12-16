@@ -5,7 +5,7 @@ import json
 from collections import Counter, defaultdict
 
 from .config import DIMENSIONS, RESULTS
-from .data import consensus, intent_labels, load_candidates, load_labels, read_jsonl
+from .data import RETEST_SUFFIX, consensus, intent_labels, load_candidates, load_labels, read_jsonl
 from . import metrics as M
 
 
@@ -71,6 +71,27 @@ def build(label_source="auto"):
             a = M.krippendorff_alpha_nominal(list(units.values()))
             metrics["inter_rater"][d] = a
             lines.append(f"| {d} | {sum(1 for u in units.values() if len(u) > 1)} | {_f(a)} |")
+        lines.append("")
+
+    # 2b. Intra-rater (a rater's relabel of their own items, saved as <rater>-retest.csv)
+    retests = {k: v for k, v in load_labels(include_retests=True).items() if k.endswith(RETEST_SUFFIX)}
+    if retests:
+        lines.append("## 2b. Intra-rater agreement (each rater against their own relabel)\n")
+        lines.append("A stability check on one person's judgment. It doesn't replace a second rater.\n")
+        lines.append("| Rater | Dimension | Items | Agreement | Cohen's κ |\n|---|---|---|---|---|")
+        metrics["intra_rater"] = {}
+        for name, again in sorted(retests.items()):
+            base = name[: -len(RETEST_SUFFIX)]
+            first = raters.get(base)
+            if not first:
+                lines.append(f"| {base} | (no {base}.csv to compare) | 0 | – | – |")
+                continue
+            metrics["intra_rater"][base] = {}
+            for d in DIMENSIONS:
+                xy = M.pairs({k: v.get(d) for k, v in first.items()}, {k: v.get(d) for k, v in again.items()})
+                pa, k = M.percent_agreement(xy), M.cohen_kappa(xy)
+                metrics["intra_rater"][base][d] = {"n": len(xy), "agreement": pa, "kappa": k}
+                lines.append(f"| {base} | {d} | {len(xy)} | {_f(pa)} | {_f(k)} |")
         lines.append("")
 
     # 3. Judge vs labels

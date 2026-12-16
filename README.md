@@ -81,7 +81,7 @@ prompts/     one file per judge, versioned in a header comment; v1_monolithic is
 evals/       checks.py (Layer 1) · judges.py · perturb.py · metrics.py · report.py · CLI
 docs/        content principles · labeling guide · v1→v2 rationale · decision log
 results/     report.md, metrics.json, disagreements.md (cache/ is gitignored)
-tests/       20 offline tests, including scoring logic driven by scripted judge replies
+tests/       22 offline tests, including scoring logic driven by scripted judge replies
 ```
 
 ## Further reading

@@ -12,7 +12,7 @@
 | **Surface** | AI-written listing highlights: the one or two sentences a guest reads under a stay in search results |
 | **Question** | How do you turn a content designer's standards into virtual judges (VJs) that agree with careful human reviewers, and prove it? |
 | **Approach** | Three layers: programmatic checks, then one VJ per dimension, then blind human labels to calibrate against |
-| **Scale** | 30 invented stays · 60 candidate highlights · 207 planted defects · 3 VJs · 20 automated tests |
+| **Scale** | 30 invented stays · 60 candidate highlights · 207 planted defects · 3 VJs · 22 automated tests |
 | **Status** | Stack built and tested. Human labeling is underway, and results will come from labeled runs only |
 
 ## Why it matters to guests
@@ -80,8 +80,8 @@ Full list: [decision log](docs/decisions.md) · Guidelines: [content principles]
 - [x] Seven content principles, each mapped to a rule and an enforcement layer
 - [x] Layer 1 checks, three VJs, a pairwise VJ that runs in both orders, and a v1 baseline for comparison
 - [x] 207 planted defects across eight types, plus untouched controls to measure false alarms
-- [x] Metrics code (agreement, Cohen's κ with bootstrap intervals, fail recall, Krippendorff's α, length bias, test-retest) and 20 offline tests
-- [x] A blind labeling tool that shuffles items per rater and hides the author's notes
+- [x] Metrics code (agreement, Cohen's κ with bootstrap intervals, fail recall, Krippendorff's α, length bias, test-retest) and 22 offline tests
+- [x] A blind labeling tool that shuffles items per rater and hides item IDs and the author's notes
 
 **Next**
 - [ ] Finish blind labeling, ideally with a second rater, and report inter-rater α as the ceiling
