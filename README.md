@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/card.gif" alt="A fact-checker for AI-written listings. Catches highlights that oversell a stay before a guest books, like “steps from” for an 8-minute walk. Animation: A short “steps from” line, then the real 8-minute walk drawn out in blue dots." width="100%"></p>
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/card.png"><img src="assets/card.gif" alt="A fact-checker for AI-written listings. Catches highlights that oversell a stay before a guest books, like “steps from” for an 8-minute walk. Animation: A short “steps from” line, then the real 8-minute walk drawn out in blue dots." width="100%"></picture></p>
 
 # Listing Highlight Evals: LLM-as-a-Judge for AI-Written Stay Highlights
 
