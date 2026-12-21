@@ -7,14 +7,14 @@
 
 <p align="center">
   <a href="https://github.com/jkelleman/listing-highlight-evals/actions/workflows/tests.yml"><img alt="Tests" src="https://github.com/jkelleman/listing-highlight-evals/actions/workflows/tests.yml/badge.svg"></a>
-  <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-222222?logo=python&logoColor=white">
-  <img alt="Dependencies: none" src="https://img.shields.io/badge/dependencies-none-222222">
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-222222"></a>
+  <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-2347e8?logo=python&logoColor=white">
+  <img alt="Dependencies: none" src="https://img.shields.io/badge/dependencies-none-ffe066">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2347e8"></a>
   <br>
-  <img alt="LLM-as-a-judge" src="https://img.shields.io/badge/LLM--as--a--judge-3%20virtual%20judges-FF385C">
-  <img alt="Planted defects" src="https://img.shields.io/badge/stress%20tests-207%20planted%20defects-FF385C">
-  <img alt="Human-calibrated" src="https://img.shields.io/badge/calibration-blind%20human%20labels-FF385C">
-  <a href="CASE_STUDY.md"><img alt="Status: labeling in progress" src="https://img.shields.io/badge/status-labeling%20in%20progress-FFB400"></a>
+  <img alt="LLM-as-a-judge" src="https://img.shields.io/badge/LLM--as--a--judge-3%20virtual%20judges-ffe066">
+  <img alt="Planted defects" src="https://img.shields.io/badge/stress%20tests-207%20planted%20defects-2347e8">
+  <img alt="Human-calibrated" src="https://img.shields.io/badge/calibration-blind%20human%20labels-ffe066">
+  <a href="CASE_STUDY.md"><img alt="Status: labeling in progress" src="https://img.shields.io/badge/status-labeling%20in%20progress-2347e8"></a>
 </p>
 
 **"Steps from the beach" is an 18-minute walk. "Private pool" is shared. Who catches that before a guest books?**
